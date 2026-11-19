@@ -1,6 +1,6 @@
 {
   "name": "tason-mongodb",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "MongoDB / BSON type extensions for TASON",
   "type": "module",
   "keywords": [
@@ -20,9 +20,9 @@
     }
   },
   "scripts": {
-    "build": "tsc && tsc-alias",
+    "build": "tsc && tsc-alias --resolve-full-paths",
     "test": "jest && npm run test:esm",
-    "test:esm": "npm run build && node test/esm-driver-bson.mjs"
+    "test:esm": "npm run build && node test/esm-driver.mjs && node test/esm-driver-bson.mjs"
   },
   "files": [
     "lib"

@@ -4,11 +4,12 @@
 
 每个 minor 小节收录**上一个 minor 最新版本**到**该 minor 最新版本**之间的修改内容，以实际发布到 npm 的版本为准。
 
-## 0.3 — 0.3.2 (2026-08-25)
+## 0.3 — 0.3.3 (2026-11-19)
 
 自 0.2.3-beta2 以来的修改：
 
 - **修复**：`bson` 与 `mongodb` 包的 cjs / esm 版本被同时加载时产生双实例、导致 `instanceof` 判断失效的问题。包内统一经由 `bson-ns` 命名空间解析 BSON 类，并补充 `exports` 字段明确入口。
+- **修复（0.3.3）**：发布的 `lib/` 目录内为无扩展名的相对导入与目录式导入，导致 Node.js 原生 ESM 环境下无法 `import "tason-mongodb"` 的问题（[#1](https://github.com/SwingCosmic/tason/issues/1)）。
 - **文档**：新增本 CHANGELOG（0.3.2，无功能性变更）。
 
 详见 [MongoDB 扩展文档](../../docs/tason-mongodb.md)。

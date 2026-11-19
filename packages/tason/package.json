@@ -1,6 +1,6 @@
 {
   "name": "tason",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Type-Augmented Serialization Object Notation",
   "type": "module",
   "keywords": [
@@ -29,8 +29,9 @@
   },
   "scripts": {
     "generate": "cd src/grammar && antlr4 -v 4.13.2 -Dlanguage=TypeScript TASON.g4",
-    "build": "tsc && tsc-alias",
-    "test": "jest"
+    "build": "tsc && tsc-alias --resolve-full-paths",
+    "test": "jest && npm run test:esm",
+    "test:esm": "npm run build && node test/esm-driver.mjs"
   },
   "files": [
     "lib"
